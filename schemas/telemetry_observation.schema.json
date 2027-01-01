@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Telemetry Observation",
+  "description": "Timestamped raw measurement and provenance.",
+  "type": "object",
+  "properties": {
+    "observation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "episode_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "metric_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metric_value": {
+      "type": [
+        "number",
+        "string",
+        "boolean"
+      ]
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "measurement_point": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_component": {
+      "type": "string",
+      "minLength": 1
+    },
+    "quality_status": {
+      "type": "string",
+      "enum": [
+        "VALID",
+        "MISSING",
+        "INVALID",
+        "UNCERTAIN"
+      ]
+    },
+    "provenance_ref": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "observation_id",
+    "episode_id",
+    "timestamp_utc",
+    "metric_name",
+    "metric_value",
+    "measurement_point"
+  ]
+}

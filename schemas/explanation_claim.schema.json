@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Explanation Claim",
+  "description": "Typed claim for independent evidence verification.",
+  "type": "object",
+  "properties": {
+    "claim_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "episode_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claim_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claim_text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "expected_status": {
+      "type": "string",
+      "enum": [
+        "SUPPORTED",
+        "CONTRADICTED",
+        "UNVERIFIABLE",
+        "INDETERMINATE"
+      ]
+    },
+    "verification_case_id": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "claim_id",
+    "decision_id",
+    "episode_id",
+    "claim_type",
+    "claim_text",
+    "evidence_refs"
+  ]
+}

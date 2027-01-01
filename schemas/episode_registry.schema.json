@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Episode Registry",
+  "description": "Registry for one controlled scenario execution.",
+  "type": "object",
+  "properties": {
+    "episode_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "window_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "source_slice_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_slice_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "group_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "start_time_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "end_time_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "manifest_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "PLANNED",
+        "COMPLETED",
+        "INCOMPLETE",
+        "INVALID"
+      ]
+    }
+  },
+  "required": [
+    "episode_id",
+    "source_slice_id",
+    "target_slice_id",
+    "environment_id",
+    "group_id",
+    "manifest_ref"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Feature Window",
+  "description": "Aligned model-facing feature window.",
+  "type": "object",
+  "properties": {
+    "window_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "episode_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "window_start_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "window_end_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "feature_set_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "feature_values": {
+      "type": "object"
+    },
+    "source_observation_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "feature_availability_time_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "quality_metadata": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "window_id",
+    "episode_id",
+    "window_start_utc",
+    "window_end_utc",
+    "feature_set_version",
+    "feature_values"
+  ]
+}

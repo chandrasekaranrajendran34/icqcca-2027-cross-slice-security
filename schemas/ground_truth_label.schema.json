@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ground Truth Label",
+  "description": "Independent task-specific ground-truth record.",
+  "type": "object",
+  "properties": {
+    "truth_record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "episode_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_name": {
+      "type": "string",
+      "enum": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5"
+      ]
+    },
+    "label_value": {
+      "type": "string",
+      "minLength": 1
+    },
+    "label_source_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "adjudication_rationale": {
+      "type": "string"
+    },
+    "adjudicator_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "truth_record_id",
+    "episode_id",
+    "task_name",
+    "label_value",
+    "label_source_ref"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "task_name": {
+            "const": "T1"
+          }
+        },
+        "required": [
+          "task_name"
+        ]
+      },
+      "then": {
+        "properties": {
+          "label_value": {
+            "enum": [
+              "BENIGN",
+              "MALICIOUS",
+              "UNKNOWN"
+            ]
+          }
+        },
+        "required": [
+          "label_value"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task_name": {
+            "const": "T2"
+          }
+        },
+        "required": [
+          "task_name"
+        ]
+      },
+      "then": {
+        "properties": {
+          "label_value": {
+            "enum": [
+              "PRESENT",
+              "ABSENT",
+              "UNKNOWN"
+            ]
+          }
+        },
+        "required": [
+          "label_value"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task_name": {
+            "const": "T3"
+          }
+        },
+        "required": [
+          "task_name"
+        ]
+      },
+      "then": {
+        "properties": {
+          "label_value": {
+            "enum": [
+              "OBSERVED",
+              "NOT_OBSERVED",
+              "INDETERMINATE"
+            ]
+          }
+        },
+        "required": [
+          "label_value"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task_name": {
+            "const": "T4"
+          }
+        },
+        "required": [
+          "task_name"
+        ]
+      },
+      "then": {
+        "properties": {
+          "label_value": {
+            "enum": [
+              "RESOLVED",
+              "ABSTAIN",
+              "INDETERMINATE"
+            ]
+          }
+        },
+        "required": [
+          "label_value"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "task_name": {
+            "const": "T5"
+          }
+        },
+        "required": [
+          "task_name"
+        ]
+      },
+      "then": {
+        "properties": {
+          "label_value": {
+            "enum": [
+              "SUPPORTED",
+              "CONTRADICTED",
+              "UNVERIFIABLE",
+              "INDETERMINATE"
+            ]
+          }
+        },
+        "required": [
+          "label_value"
+        ]
+      }
+    }
+  ]
+}

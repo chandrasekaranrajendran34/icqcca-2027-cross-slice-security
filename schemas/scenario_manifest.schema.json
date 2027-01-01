@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scenario Manifest",
+  "description": "Scenario and intervention provenance.",
+  "type": "object",
+  "properties": {
+    "episode_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenario_family_id": {
+      "type": "string",
+      "enum": [
+        "S0",
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ]
+    },
+    "source_slice_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_slice_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "A_TO_B",
+        "B_TO_A",
+        "UNKNOWN"
+      ]
+    },
+    "environment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "group_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resource_group_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workload_profile_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "intervention_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provenance_ref": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "episode_id",
+    "scenario_family_id",
+    "source_slice_id",
+    "target_slice_id",
+    "direction",
+    "environment_id",
+    "group_id"
+  ]
+}

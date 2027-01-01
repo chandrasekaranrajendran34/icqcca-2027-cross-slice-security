@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Split Manifest",
+  "description": "Episode/group-level partition assignment.",
+  "type": "object",
+  "properties": {
+    "split_record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "episode_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "group_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "partition": {
+      "type": "string",
+      "enum": [
+        "TRAIN",
+        "VALIDATION",
+        "TEST",
+        "HELD_OUT"
+      ]
+    },
+    "split_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "assignment_reason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "split_record_id",
+    "episode_id",
+    "group_id",
+    "partition",
+    "split_version"
+  ]
+}
